@@ -1,0 +1,144 @@
+/* ---------- Full Screen Dark Neon Background with Animated Grid ---------- */
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0d011b;
+    overflow: hidden;
+}
+
+/* Moving Grid */
+body::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background-image: linear-gradient(#4b0082 1px, transparent 1px),
+                      linear-gradient(90deg, #4b0082 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: moveGrid 18s linear infinite;
+    opacity: 0.25;
+}
+
+@keyframes moveGrid {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-200px, -200px); }
+}
+
+/* ---------- Navbar ---------- */
+.main-navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: #1a002c;
+    border-bottom: 2px solid #ff7f11;
+    box-shadow: 0 0 15px #ff7f11;
+}
+
+.navbar-brand {
+    font-size: 1.3rem;
+}
+
+/* ---------- Neon Text ---------- */
+.glow-text {
+    color: #ff7f11;
+    text-shadow: 0 0 10px #ff7f11, 0 0 20px #ff7f11;
+}
+
+/* ---------- Center Box ---------- */
+.center-box {
+    position: relative;
+    text-align: center;
+    padding: 30px 50px;
+    border-radius: 20px;
+    background: rgba(40, 0, 82, 0.4);
+    box-shadow: 0 0 40px rgba(255, 136, 0, 0.5);
+    backdrop-filter: blur(5px);
+    animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- DevOps Icons Row ---------- */
+.devops-icons img {
+    height: 60px;
+    margin: 0 18px;
+    filter: drop-shadow(0 0 8px orange);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0px); }
+    50%     { transform: translateY(-8px); }
+}
+
+/* ---------- Message Text ---------- */
+.msg-text {
+    color: #e5d9ff;
+    font-size: 1.2rem;
+}
+
+/* ---------- Animated CI/CD Bar ---------- */
+.pipeline-bar {
+    width: 350px;
+    height: 10px;
+    border-radius: 20px;
+    background: #3a0066;
+    margin: 20px auto 0;
+    overflow: hidden;
+    box-shadow: 0 0 12px #ff7f11;
+}
+
+.pipeline-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #ff7f11, #ffbb33);
+    animation: pipelineMove 5s infinite;
+}
+
+@keyframes pipelineMove {
+    0%   { width: 0%; }
+    50%  { width: 100%; }
+    100% { width: 0%; }
+}
+
+/* ---------- Neon Buttons ---------- */
+.btn-group-custom {
+    margin-top: 25px;
+}
+
+.neon-btn {
+    background: transparent;
+    border: 2px solid #ff7f11;
+    padding: 10px 25px;
+    margin: 10px;
+    border-radius: 8px;
+    color: #ff7f11;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px #ff7f11;
+}
+
+.neon-btn:hover {
+    background: #ff7f11;
+    color: black;
+    box-shadow: 0 0 20px #ff7f11;
+    transform: scale(1.1);
+}
+
+/* ---------- Action Message Styling ---------- */
+.action-msg {
+    color: #ffbb33;
+    font-size: 1.1rem;
+    margin-top: 15px;
+    text-shadow: 0 0 5px #ffbb33;
+}

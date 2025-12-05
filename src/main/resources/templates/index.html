@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>
+
+    <!-- Your custom CSS -->
+    <link data-th-href="@{/css/main.css?{id}(id=${timestamp})}" rel="stylesheet"/>
+
+    <title>CI/CD of Kanthi Shenam</title>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-md navbar-dark main-navbar">
+    <a class="navbar-brand glow-text" href="#">
+        🚀 Kanthishenam – CI/CD Pipeline Dashboard
+    </a>
+</nav>
+
+<div class="center-box">
+
+    <div class="devops-icons">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg">
+    </div>
+
+    <h1 class="glow-text" th:text="${title}">Default title.</h1>
+    <p class="msg-text" th:text="${msg}">Default message.</p>
+
+    <!-- CI/CD Progress Bar -->
+    <div class="pipeline-bar">
+        <div class="pipeline-fill"></div>
+    </div>
+
+    <!-- Neon Buttons -->
+    <div class="btn-group-custom">
+        <button class="neon-btn" id="deployBtn">Deploy</button>
+        <button class="neon-btn" id="buildLogsBtn">Build Logs</button>
+        <button class="neon-btn" id="healthCheckBtn">Health Check</button>
+    </div>
+
+    <!-- Message for button actions -->
+    <p class="action-msg" id="actionMsg"></p>
+
+</div>
+
+<script>
+    const actionMsg = document.getElementById("actionMsg");
+
+    document.getElementById("deployBtn").onclick = () => {
+        actionMsg.textContent = "🚀 Deploy started!";
+    };
+
+    document.getElementById("buildLogsBtn").onclick = () => {
+        actionMsg.textContent = "📜 Fetching build logs...";
+    };
+
+    document.getElementById("healthCheckBtn").onclick = () => {
+        actionMsg.textContent = "💡 Running health check...";
+    };
+</script>
+
+</body>
+</html>
